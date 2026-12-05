@@ -5,38 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Happiest Born Day Deepikaaa 🎂❤️</title>
     
-    <!-- Arsenica-inspired Luxury Editorial Fonts -->
+    <!-- Unified Editorial Serif Fonts Used Across Every Single Word -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
 
     <style>
         :root {
             --bg-white: #ffffff;
             --gold-primary: #d4af37;
-            --gold-light: #f9e596;
-            --gold-dark: #aa7c11;
+            --gold-bright: #fcf6ba;
+            --gold-rich: #bf953f;
+            --gold-dark: #aa771c;
             --text-dark: #1f1f1f;
             --text-muted: #555555;
-            --accent-rose: #e11d48;
+            --font-display: 'Cinzel Decorative', 'Cormorant Garamond', serif;
+            --font-body: 'Cormorant Garamond', serif;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: var(--font-body);
         }
 
         body {
             background-color: var(--bg-white);
             color: var(--text-dark);
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: var(--font-body);
             overflow-x: hidden;
-            line-height: 1.8;
+            line-height: 1.75;
             position: relative;
         }
 
-        /* Subtle Ambient Gold Sparkles on White */
+        h1, h2, .gold-shining-name, .tap-title, .open-btn {
+            font-family: var(--font-display);
+        }
+
         #confetti-canvas {
             position: fixed;
             top: 0;
@@ -47,20 +53,144 @@
             z-index: 999;
         }
 
+        /* =========================================================
+           STEP 1: TAP-TO-OPEN ENTRANCE GATE (SAME WHITE & GOLD THEME)
+           ========================================================= */
+        #entrance-gate {
+            position: fixed;
+            inset: 0;
+            background-color: var(--bg-white);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease, transform 0.8s ease;
+        }
+
+        #entrance-gate.opened {
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.05);
+            pointer-events: none;
+        }
+
+        .gate-card {
+            max-width: 540px;
+            width: 100%;
+            background: var(--bg-white);
+            border: 1.5px solid rgba(212, 175, 55, 0.45);
+            border-radius: 28px;
+            padding: 50px 30px;
+            box-shadow: 0 18px 50px rgba(212, 175, 55, 0.16);
+        }
+
+        .gate-badge {
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            margin-bottom: 14px;
+        }
+
+        .tap-title {
+            font-size: clamp(1.7rem, 4.5vw, 2.5rem);
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 28px;
+            line-height: 1.3;
+        }
+
+        .gift-trigger {
+            width: 124px;
+            height: 124px;
+            margin: 0 auto 26px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fffdf5, #fcf6ba, #d4af37);
+            border: 2px solid var(--gold-rich);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.2rem;
+            cursor: pointer;
+            box-shadow: 0 0 28px rgba(212, 175, 55, 0.45), 0 0 50px rgba(252, 246, 186, 0.7);
+            animation: giftPulse 2.2s infinite ease-in-out;
+            transition: transform 0.3s ease;
+        }
+
+        .gift-trigger:hover {
+            transform: scale(1.08);
+        }
+
+        @keyframes giftPulse {
+            0%, 100% {
+                box-shadow: 0 0 22px rgba(212, 175, 55, 0.4), 0 0 40px rgba(252, 246, 186, 0.55);
+            }
+            50% {
+                box-shadow: 0 0 34px rgba(212, 175, 55, 0.7), 0 0 65px rgba(252, 246, 186, 0.9);
+            }
+        }
+
+        .open-btn {
+            display: inline-block;
+            background: linear-gradient(110deg, #bf953f, #fcf6ba, #b38728, #aa771c);
+            background-size: 200% auto;
+            color: var(--text-dark);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
+            animation: pureGoldShine 3s linear infinite;
+            transition: transform 0.3s ease;
+        }
+
+        .open-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .gate-hint {
+            margin-top: 16px;
+            font-family: var(--font-body);
+            font-size: 1.15rem;
+            font-style: italic;
+            color: var(--gold-dark);
+        }
+
+        /* =========================================================
+           STEP 2: MAIN BIRTHDAY CELEBRATION PAGE
+           ========================================================= */
+        #celebration-content {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.9s ease 0.2s, transform 0.9s ease 0.2s;
+        }
+
+        #celebration-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         /* Floating Music Control Button */
         .music-control {
             position: fixed;
             top: 20px;
             right: 20px;
             z-index: 1000;
-            background: #ffffff;
+            background: var(--bg-white);
             border: 1.5px solid var(--gold-primary);
             color: var(--gold-dark);
             padding: 10px 18px;
             border-radius: 50px;
-            font-family: 'Cormorant Garamond', serif;
+            font-family: var(--font-body);
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 1.05rem;
             cursor: pointer;
             box-shadow: 0 4px 20px rgba(212, 175, 55, 0.25);
             display: flex;
@@ -90,7 +220,6 @@
             100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
         }
 
-        /* Main Container */
         .container {
             max-width: 820px;
             margin: 0 auto;
@@ -98,10 +227,9 @@
             text-align: center;
         }
 
-        /* Top Subtitle */
         .top-badge {
             display: inline-block;
-            font-family: 'Cormorant Garamond', serif;
+            font-family: var(--font-body);
             font-size: 1.2rem;
             font-weight: 700;
             letter-spacing: 3px;
@@ -112,9 +240,8 @@
             padding-bottom: 4px;
         }
 
-        /* Arsenica-style Heading & Shining Gold Name */
         .hero-title {
-            font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif;
+            font-family: var(--font-display);
             font-size: clamp(2rem, 5vw, 3.2rem);
             font-weight: 700;
             color: var(--text-dark);
@@ -122,31 +249,37 @@
             margin-bottom: 10px;
         }
 
+        /* PURE 24K GOLD SHINING NAME */
         .gold-shining-name {
-            display: block;
-            font-family: 'Cinzel Decorative', serif;
-            font-size: clamp(2.8rem, 7vw, 4.8rem);
+            display: inline-block;
+            position: relative;
+            font-family: var(--font-display);
+            font-size: clamp(2.9rem, 7.5vw, 5rem);
             font-weight: 900;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
             margin: 8px 0 25px;
             background: linear-gradient(
                 110deg,
-                #9e7314 15%,
-                #d4af37 30%,
-                #fff3b0 48%,
-                #d4af37 65%,
-                #8f650c 85%
+                #bf953f 0%,
+                #fcf6ba 22%,
+                #b38728 45%,
+                #fffdf0 50%,
+                #fbf5b7 55%,
+                #aa771c 78%,
+                #bf953f 100%
             );
-            background-size: 250% auto;
+            background-size: 220% auto;
+            color: #d4af37;
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: goldShimmer 3.5s linear infinite;
-            filter: drop-shadow(0 4px 12px rgba(212, 175, 55, 0.25));
+            animation: pureGoldShine 2.8s linear infinite;
+            filter: drop-shadow(0 3px 10px rgba(212, 175, 55, 0.45)) drop-shadow(0 0 18px rgba(252, 246, 186, 0.6));
         }
 
-        @keyframes goldShimmer {
-            0% { background-position: 200% center; }
-            100% { background-position: -200% center; }
+        @keyframes pureGoldShine {
+            0% { background-position: 220% center; }
+            100% { background-position: -220% center; }
         }
 
         /* Illuminated Photo Section */
@@ -160,24 +293,23 @@
             justify-content: center;
         }
 
-        /* Illuminated Backlight Aura */
         .photo-wrapper::before {
             content: '';
             position: absolute;
-            inset: -14px;
+            inset: -16px;
             border-radius: 28px;
             background: conic-gradient(
                 from 0deg,
-                #fff2b2,
+                #fcf6ba,
                 #d4af37,
                 #ffffff,
-                #f3c64f,
-                #fff2b2
+                #bf953f,
+                #fcf6ba
             );
-            filter: blur(18px);
-            opacity: 0.85;
+            filter: blur(20px);
+            opacity: 0.9;
             z-index: 1;
-            animation: illuminateGlow 4s ease-in-out infinite alternate;
+            animation: illuminateGlow 3.5s ease-in-out infinite alternate;
         }
 
         .photo-wrapper::after {
@@ -185,18 +317,18 @@
             position: absolute;
             inset: -4px;
             border-radius: 24px;
-            background: linear-gradient(135deg, #f9e596, #d4af37, #fff8dc, #aa7c11);
+            background: linear-gradient(135deg, #fcf6ba, #bf953f, #fffdf0, #aa771c);
             z-index: 2;
         }
 
         @keyframes illuminateGlow {
             0% {
                 transform: scale(0.97);
-                filter: blur(15px) brightness(1);
+                filter: blur(16px) brightness(1);
             }
             100% {
-                transform: scale(1.03);
-                filter: blur(24px) brightness(1.2);
+                transform: scale(1.04);
+                filter: blur(25px) brightness(1.25);
             }
         }
 
@@ -207,8 +339,11 @@
             border-radius: 20px;
             overflow: hidden;
             z-index: 3;
-            background: #ffffff;
+            background: #fffdf7;
             box-shadow: 0 12px 35px rgba(212, 175, 55, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .photo-frame img {
@@ -226,33 +361,34 @@
 
         /* Message Card Section */
         .wish-card {
-            background: #ffffff;
-            border: 1px solid rgba(212, 175, 55, 0.35);
+            background: var(--bg-white);
+            border: 1px solid rgba(212, 175, 55, 0.4);
             border-radius: 24px;
             padding: 45px 38px;
             margin: 20px auto 50px;
-            box-shadow: 0 15px 45px rgba(212, 175, 55, 0.12);
+            box-shadow: 0 15px 45px rgba(212, 175, 55, 0.14);
             position: relative;
         }
 
         .wish-heading {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2rem;
+            font-family: var(--font-body);
+            font-size: 2.15rem;
             font-weight: 700;
             color: var(--gold-dark);
             margin-bottom: 24px;
         }
 
         .wish-text {
-            font-size: 1.08rem;
+            font-family: var(--font-body);
+            font-size: 1.38rem;
+            font-weight: 500;
             color: #2c2c2c;
             margin-bottom: 20px;
-            font-weight: 400;
         }
 
         .wish-highlight {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.45rem;
+            font-family: var(--font-body);
+            font-size: 1.65rem;
             font-weight: 700;
             color: #111111;
             margin-top: 28px;
@@ -269,12 +405,13 @@
         }
 
         .cake-instruction {
-            font-size: 0.9rem;
+            font-family: var(--font-body);
+            font-size: 1.2rem;
             color: var(--gold-dark);
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
             margin-bottom: 25px;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .cake-container {
@@ -288,7 +425,6 @@
             justify-content: flex-end;
         }
 
-        /* Candles */
         .candles {
             display: flex;
             gap: 24px;
@@ -335,7 +471,6 @@
             100% { transform: translateX(-50%) scale(1.1) rotate(2deg); }
         }
 
-        /* Cake Tiers */
         .tier-top {
             width: 120px;
             height: 42px;
@@ -384,17 +519,19 @@
         }
 
         .final-closing h2 {
-            font-family: 'Cinzel Decorative', serif;
+            font-family: var(--font-display);
             font-size: clamp(1.6rem, 4vw, 2.5rem);
-            background: linear-gradient(120deg, #9e7314, #d4af37, #aa7c11);
+            background: linear-gradient(120deg, #bf953f, #fcf6ba, #b38728, #aa771c);
+            background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            animation: pureGoldShine 3.5s linear infinite;
             margin-bottom: 10px;
         }
 
         .final-closing p {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.3rem;
+            font-family: var(--font-body);
+            font-size: 1.4rem;
             font-style: italic;
             color: var(--text-muted);
         }
@@ -414,81 +551,132 @@
 
     <canvas id="confetti-canvas"></canvas>
 
-    <!-- Music Player Button -->
-    <button class="music-control" id="musicBtn" onclick="toggleMusic()">
-        <span class="pulse-dot" id="musicDot"></span>
-        <span id="musicText">Play Birthday Tune 🎵</span>
-    </button>
-
-    <main class="container">
-        <div class="top-badge">A Special Celebration</div>
-        
-        <h1 class="hero-title">
-            Happiestttt Born Dayyyy
-            <span class="gold-shining-name">Deepikaaa</span>
-        </h1>
-
-        <!-- Illuminated Photo Frame -->
-        <div class="photo-wrapper">
-            <div class="photo-frame">
-                <!-- Ensure deepika.jpeg is in the same GitHub folder -->
-                <img src="deepika.jpeg" alt="Deepikaaa">
-            </div>
+    <!-- STEP 1: TAP TO OPEN GIFT ENTRANCE -->
+    <div id="entrance-gate" onclick="openBirthdayWish()">
+        <div class="gate-card">
+            <div class="gate-badge">A Special Surprise Awaits</div>
+            <h1 class="tap-title">Tap The Surprise For Deepikaaa</h1>
+            <div class="gift-trigger" aria-label="Tap to open birthday wish">🎁</div>
+            <button type="button" class="open-btn" onclick="event.stopPropagation(); openBirthdayWish();">
+                Tap To Open Wish ✨
+            </button>
+            <p class="gate-hint">Tap anywhere to unlock your birthday wish & song</p>
         </div>
+    </div>
 
-        <!-- Birthday Wish Section -->
-        <section class="wish-card">
-            <h2 class="wish-heading">🎂❤️ Happy Birthday to my favourite person! 💗</h2>
-            
-            <p class="wish-text">
-                You are not just my best friend; you are one of the most beautiful parts of my life. I'm so lucky to have someone like you who makes every moment special. Your smile, your craziness, your care and your presence mean more to me than words can explain.
-            </p>
-            
-            <p class="wish-text">
-                I wish your life is always filled with happiness, endless love, success and beautiful memories. May all your dreams come true, and may you always keep smiling.
-            </p>
-            
-            <p class="wish-text">
-                No matter how life changes, you'll always have a special place in my heart. Thank you for being my happiness, my support and my favourite person. 🫂❤️
-            </p>
+    <!-- STEP 2: FULL BIRTHDAY WISH CONTENT -->
+    <div id="celebration-content">
+        <button class="music-control" id="musicBtn" onclick="toggleMusic()">
+            <span class="pulse-dot" id="musicDot"></span>
+            <span id="musicText">Playing Birthday Song 🎶</span>
+        </button>
 
-            <div class="wish-highlight">
-                Once again, Happy Birthday, my favorite human! Love you so much! ❤️
-            </div>
-        </section>
+        <main class="container">
+            <div class="top-badge">A Special Celebration</div>
+            
+            <h1 class="hero-title">
+                Happiestttt Born Dayyyy
+                <br>
+                <span class="gold-shining-name">Deepikaaa</span>
+            </h1>
 
-        <!-- Interactive Birthday Cake -->
-        <section class="cake-section" onclick="blowCandles()">
-            <p class="cake-instruction" id="cakePrompt">✨ Tap the cake to make a wish & blow the candles ✨</p>
-            <div class="cake-container">
-                <div class="candles">
-                    <div class="candle"><div class="flame"></div></div>
-                    <div class="candle"><div class="flame"></div></div>
-                    <div class="candle"><div class="flame"></div></div>
+            <!-- Illuminated Photo Frame -->
+            <div class="photo-wrapper">
+                <div class="photo-frame">
+                    <img id="heroPhoto" src="./deepika.jpeg" alt="Deepikaaa" onerror="tryNextPhotoFormat(this)">
                 </div>
-                <div class="tier-top"></div>
-                <div class="tier-middle"></div>
-                <div class="tier-bottom"></div>
-                <div class="cake-plate"></div>
             </div>
-        </section>
 
-        <!-- Final Closing Wish -->
-        <footer class="final-closing">
-            <h2>Once Again Happiest Born Day Deeppuu 🎂✨</h2>
-            <p>Wishing you endless joy today and always ❤️</p>
-        </footer>
-    </main>
+            <!-- Birthday Wish Section -->
+            <section class="wish-card">
+                <h2 class="wish-heading">🎂❤️ Happy Birthday to my favourite person! 💗</h2>
+                
+                <p class="wish-text">
+                    You are not just my best friend; you are one of the most beautiful parts of my life. I'm so lucky to have someone like you who makes every moment special. Your smile, your craziness, your care and your presence mean more to me than words can explain.
+                </p>
+                
+                <p class="wish-text">
+                    I wish your life is always filled with happiness, endless love, success and beautiful memories. May all your dreams come true, and may you always keep smiling.
+                </p>
+                
+                <p class="wish-text">
+                    No matter how life changes, you'll always have a special place in my heart. Thank you for being my happiness, my support and my favourite person. 🫂❤️
+                </p>
+
+                <div class="wish-highlight">
+                    Once again, Happy Birthday, my favorite human! Love you so much! ❤️
+                </div>
+            </section>
+
+            <!-- Interactive Birthday Cake -->
+            <section class="cake-section" onclick="blowCandles()">
+                <p class="cake-instruction" id="cakePrompt">✨ Tap the cake to make a wish & blow the candles ✨</p>
+                <div class="cake-container">
+                    <div class="candles">
+                        <div class="candle"><div class="flame"></div></div>
+                        <div class="candle"><div class="flame"></div></div>
+                        <div class="candle"><div class="flame"></div></div>
+                    </div>
+                    <div class="tier-top"></div>
+                    <div class="tier-middle"></div>
+                    <div class="tier-bottom"></div>
+                    <div class="cake-plate"></div>
+                </div>
+            </section>
+
+            <!-- Final Closing Wish -->
+            <footer class="final-closing">
+                <h2>Once Again Happiest Born Day Deeppuu 🎂✨</h2>
+                <p>Wishing you endless joy today and always ❤️</p>
+            </footer>
+        </main>
+    </div>
 
     <script>
         /* =========================================================
-           1. BUILT-IN MELODIC BIRTHDAY SONG (NO EXTERNAL MP3 NEEDED)
+           0. SMART PHOTO FALLBACK FOR GITHUB PAGES
            ========================================================= */
+        const possiblePhotoNames = [
+            './Deepika.jpeg',
+            './deepika.jpg',
+            './Deepika.jpg',
+            './deepika.png',
+            './Deepika.png',
+            './DEEPIKA.JPEG',
+            './DEEPIKA.JPG'
+        ];
+        let photoAttempt = 0;
+
+        function tryNextPhotoFormat(imgElement) {
+            if (photoAttempt < possiblePhotoNames.length) {
+                imgElement.src = possiblePhotoNames[photoAttempt];
+                photoAttempt++;
+            }
+        }
+
+        /* =========================================================
+           1. TAP-TO-OPEN REVEAL & BIRTHDAY SONG
+           ========================================================= */
+        let wishOpened = false;
+
+        function openBirthdayWish() {
+            if (wishOpened) return;
+            wishOpened = true;
+
+            const gate = document.getElementById('entrance-gate');
+            const content = document.getElementById('celebration-content');
+
+            gate.classList.add('opened');
+            content.classList.add('visible');
+
+            startMusic();
+            launchConfetti(110);
+        }
+
         let audioCtx = null;
         let isPlaying = false;
         let melodyTimeout = null;
 
-        // Happy Birthday Melody Notes (Frequency in Hz, Duration in seconds)
         const birthdayNotes = [
             { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.35 }, { f: 293.66, d: 0.7 },
             { f: 261.63, d: 0.7 },  { f: 349.23, d: 0.7 },  { f: 329.63, d: 1.2 },
@@ -517,7 +705,7 @@
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
 
-            osc.type = 'sine'; // Soft music-box chime tone
+            osc.type = 'sine';
             osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
 
             gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
@@ -562,21 +750,6 @@
             }
         }
 
-        // Auto-attempt playback when live & unlock on first user interaction
-        window.addEventListener('load', () => {
-            try {
-                startMusic();
-            } catch (e) {}
-            launchConfetti(60);
-        });
-
-        document.body.addEventListener('click', function unlockAudio() {
-            if (!isPlaying) {
-                startMusic();
-            }
-            document.body.removeEventListener('click', unlockAudio);
-        }, { once: true });
-
         /* =========================================================
            2. INTERACTIVE CAKE CANDLE BLOW-OUT
            ========================================================= */
@@ -613,7 +786,7 @@
         resizeCanvas();
 
         function launchConfetti(count) {
-            const colors = ['#d4af37', '#f9e596', '#e11d48', '#fb7185', '#aa7c11'];
+            const colors = ['#d4af37', '#fcf6ba', '#e11d48', '#fb7185', '#aa771c'];
             for (let i = 0; i < count; i++) {
                 particles.push({
                     x: Math.random() * canvas.width,
